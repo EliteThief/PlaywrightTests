@@ -1,13 +1,25 @@
+using DotNetEnv;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Playwright;
 using PlaywrightTests.PageObjectModel;
 
-namespace PlaywrightTests.Tests
+namespace PlaywrightTests.Tests.UI
 {
     [Parallelizable(ParallelScope.Self)]
     [TestFixture]
     public class Tests : PageTest
     {
         public record Person(string Username, string Name, string Password);
+    
+
+        [SetUp]
+        public void SetupMethod()
+        {
+           string username = Environment.GetEnvironmentVariable("Username");
+           string boo = Environment.GetEnvironmentVariable("Boo");
+
+            Console.WriteLine(boo);
+        }
 
         [Test]
         public async Task InvalidLoginProvided()
