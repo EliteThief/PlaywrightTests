@@ -22,6 +22,27 @@ namespace PlaywrightTests.Tests.UI
                 Snapshots = true,
                 Sources = true
             });
+
+            person = new Person(
+                Environment.GetEnvironmentVariable("USERNAME"),
+                Environment.GetEnvironmentVariable("NAME"),
+                Environment.GetEnvironmentVariable("PASSWORD")
+           );
+            Console.WriteLine(person);
+
+        }
+
+        [TearDown]
+        public async Task TearDown()
+        {
+            await Context.Tracing.StopAsync(new()
+            {
+                Path = Path.Combine(
+                    TestContext.CurrentContext.WorkDirectory,
+                    "playwright-traces",
+                    $"{TestContext.CurrentContext.Test.ClassName}.{TestContext.CurrentContext.Test.Name}.zip"
+                )
+            });
         }
 
         [Test]
