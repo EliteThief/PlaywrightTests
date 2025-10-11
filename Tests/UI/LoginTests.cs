@@ -39,7 +39,7 @@ namespace PlaywrightTests.Tests.UI
             {
                 Path = Path.Combine(
                     TestContext.CurrentContext.WorkDirectory,
-                    "playwright-traces",
+                    "playwright-report",
                     $"{TestContext.CurrentContext.Test.ClassName}.{TestContext.CurrentContext.Test.Name}.zip"
                 )
             });
