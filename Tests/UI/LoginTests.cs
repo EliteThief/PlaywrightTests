@@ -2,6 +2,7 @@ using DotNetEnv;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Playwright;
 using PlaywrightTests.PageObjectModel;
+using System.Net;
 
 namespace PlaywrightTests.Tests.UI
 {
@@ -10,8 +11,10 @@ namespace PlaywrightTests.Tests.UI
     public class Tests : PageTest
     {
         public record Person(string Username, string Name, string Password);
-
+    
         Person person;
+
+
         [SetUp]
         public async Task SetupMethodAsync()
         {
@@ -23,13 +26,12 @@ namespace PlaywrightTests.Tests.UI
                 Sources = true
             });
 
+
             person = new Person(
                 Environment.GetEnvironmentVariable("USERNAME"),
                 Environment.GetEnvironmentVariable("NAME"),
                 Environment.GetEnvironmentVariable("PASSWORD")
            );
-            Console.WriteLine(person);
-
         }
 
         [TearDown]
@@ -73,6 +75,40 @@ namespace PlaywrightTests.Tests.UI
             await loginPage.InsertPasswordAsync(person.Password);
             await loginPage.ClickLoginButtonAsync();
             Assert.That(await loginPage.CheckIfUserIsLoggedIn(person.Name), Is.True, "User is not logged in");
+        }
+
+
+        [Test]
+        public async Task SelectFiler()
+        {
+            string filePath = Path.Combine(Path.GetFullPath("Trash"),"TextFile1.txt");
+            await Page.GotoAsync("https://automationtesting.co.uk/fileupload.html");
+            //await Page.SetInputFilesAsync("#fileToUpload", filePath);
+            var fileChooser = await Page.RunAndWaitForFileChooserAsync(async () =>
+            {
+                await Page.GetByRole(AriaRole.Button, new() { Name = "Choose File" }).ClickAsync();
+            });
+            await fileChooser.SetFilesAsync(filePath);
+
+            var response = await Page.RunAndWaitForResponseAsync(() =>
+            {
+                return Page.GetByRole(AriaRole.Button, new() { Name = "submit" }).ClickAsync();
+            }, Page.Url);
+            Assert.That(response.Status, Is.EqualTo(200));
+        }   
+
+        [Test]
+        public async Task DownloadFile()
+        {
+            string fileDirectory = Path.Combine(Path.GetFullPath("Trash"));
+            await Page.GotoAsync("https://the-internet.herokuapp.com/download");
+            var downloadedFile = await Page.RunAndWaitForDownloadAsync(() =>
+            {
+                return Page.GetByRole(AriaRole.Link, new () { Name = "sm.jpg" }).ClickAsync();
+            });
+            var downloadedFilePath = Path.Combine(fileDirectory, downloadedFile.SuggestedFilename);
+            await downloadedFile.SaveAsAsync(downloadedFilePath);
+            Assert.That(Path.Exists(downloadedFilePath), Is.True);
         }
     }
 }
