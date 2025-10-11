@@ -1,4 +1,9 @@
 name: Playwright Tests
+
+env: 
+    USERNAME: ${{ secrets.USERNAME}}
+    PASSWORD: ${{ secrets.PASSWORD}}
+    NAME: ${{ secrets.NAME}}
 on:
   push:
     branches: [ main, master ]
