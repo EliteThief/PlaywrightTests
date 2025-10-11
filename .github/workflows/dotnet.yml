@@ -1,30 +1,33 @@
-# This workflow will build a .NET project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
+name: Playwright Tests
 
-name: .NET
-
+env: 
+    USERNAME: ${{ secrets.USERNAME}}
+    PASSWORD: ${{ secrets.PASSWORD}}
+    NAME: ${{ secrets.NAME}}
 on:
   push:
-    branches: [ "master" ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ "master" ]
-
+    branches: [ main, master ]
 jobs:
-  build:
-
+  test:
+    timeout-minutes: 60
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v4
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+    - uses: actions/checkout@v5
+    - name: Setup dotnet
+      uses: actions/setup-dotnet@v5
       with:
         dotnet-version: 8.0.x
-    - name: Restore dependencies
-      run: dotnet restore
-    - name: Build
-      run: dotnet build --no-restore
-    - name: Install Browsers
-      run: pwsh bin/Debug/net8.0/playwright.ps1 install
-    - name: Test
-      run: dotnet test --settings:cicd.runsettings
+    - name: Build & Install
+      run: dotnet build
+    - name: Ensure browsers are installed
+      run: pwsh bin/Debug/net8.0/playwright.ps1 install --with-deps
+    - name: Run your tests
+      run: dotnet test
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report
+        path: /home/runner/work/PlaywrightTests/PlaywrightTests/bin/Debug/net8.0/playwright-report/
+        retention-days: 10
