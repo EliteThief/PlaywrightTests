@@ -34,5 +34,7 @@ namespace PlaywrightTests.PageObjectModel
             return new RegisterPage(_page);
 
         }
+
+        public async Task<bool> CheckIfUserIsLoggedIn(string username) => await _page.GetByText("abced1", new() { Exact = true }).IsVisibleAsync();
     }
 }

@@ -1,7 +1,7 @@
 using Microsoft.Playwright;
 using PlaywrightTests.PageObjectModel;
 
-namespace PlaywrightTests
+namespace PlaywrightTests.Tests
 {
     [Parallelizable(ParallelScope.Self)]
     [TestFixture]
@@ -18,7 +18,7 @@ namespace PlaywrightTests
             await loginPage.InsertUsernameAsync("dupa");
             await loginPage.InsertPasswordAsync("dupa");
             await loginPage.ClickLoginButtonAsync();
-            Assert.That(await loginPage.CheckIfLoginWasUnsucessfullAsync(),Is.True,"Invalid credentials error should be visible");
+            Assert.That(await loginPage.CheckIfLoginWasUnsucessfullAsync(), Is.True, "Invalid credentials error should be visible");
         }
 
         [Test]
@@ -27,12 +27,12 @@ namespace PlaywrightTests
             var person = new Person("ufo123", "abced1", "123ufo");
 
             HomePage homePage = new HomePage(Page);
-            await Page.GotoAsync("https://automationteststore.com/");      
+            await Page.GotoAsync("https://automationteststore.com/");
             var loginPage = await homePage.NavigationBar.ClickLoginOrRegisterAsync();
             await loginPage.InsertUsernameAsync(person.Username);
             await loginPage.InsertPasswordAsync(person.Password);
             await loginPage.ClickLoginButtonAsync();
-            Assert.That(await loginPage.CheckIfLoginWasUnsucessfullAsync(), Is.True, "Invalid credentials error should be visible");
+            Assert.That(await loginPage.CheckIfUserIsLoggedIn(person.Name), Is.True, "User is not logged in");
         }
     }
 }
