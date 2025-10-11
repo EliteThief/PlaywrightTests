@@ -27,4 +27,4 @@ jobs:
     - name: Install Browsers
       run: pwsh bin/Debug/net8.0/playwright.ps1 install
     - name: Test
-      run: dotnet test --settings:cicd.runsettings
+      run: dotnet test
