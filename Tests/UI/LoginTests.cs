@@ -13,14 +13,15 @@ namespace PlaywrightTests.Tests.UI
 
         Person person;
         [SetUp]
-        public void SetupMethod()
+        public async Task SetupMethodAsync()
         {
-           person = new Person(
-                Environment.GetEnvironmentVariable("USERNAME"),
-                Environment.GetEnvironmentVariable("NAME"),
-                Environment.GetEnvironmentVariable("PASSWORD")
-           );
-            Console.WriteLine(person);
+            await Context.Tracing.StartAsync(new()
+            {
+                Title = $"{TestContext.CurrentContext.Test.ClassName}.{TestContext.CurrentContext.Test.Name}",
+                Screenshots = true,
+                Snapshots = true,
+                Sources = true
+            });
         }
 
         [Test]
