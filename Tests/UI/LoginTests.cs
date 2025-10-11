@@ -10,15 +10,17 @@ namespace PlaywrightTests.Tests.UI
     public class Tests : PageTest
     {
         public record Person(string Username, string Name, string Password);
-    
 
+        Person person;
         [SetUp]
         public void SetupMethod()
         {
-           string username = Environment.GetEnvironmentVariable("Username");
-           string boo = Environment.GetEnvironmentVariable("Boo");
-
-            Console.WriteLine(boo);
+           person = new Person(
+                Environment.GetEnvironmentVariable("USERNAME"),
+                Environment.GetEnvironmentVariable("NAME"),
+                Environment.GetEnvironmentVariable("PASSWORD")
+           );
+            Console.WriteLine(person);
         }
 
         [Test]
@@ -35,9 +37,7 @@ namespace PlaywrightTests.Tests.UI
 
         [Test]
         public async Task LoginTest()
-        {
-            var person = new Person("ufo123", "abced1", "123ufo");
-
+        {           
             HomePage homePage = new HomePage(Page);
             await Page.GotoAsync("https://automationteststore.com/");
             var loginPage = await homePage.NavigationBar.ClickLoginOrRegisterAsync();
