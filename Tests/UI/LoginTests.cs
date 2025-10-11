@@ -38,7 +38,7 @@ namespace PlaywrightTests.Tests.UI
             await Context.Tracing.StopAsync(new()
             {
                 Path = Path.Combine(
-                    TestContext.CurrentContext.WorkDirectory,
+                    Environment.CurrentDirectory,
                     "playwright-report",
                     $"{TestContext.CurrentContext.Test.ClassName}.{TestContext.CurrentContext.Test.Name}.zip"
                 )
